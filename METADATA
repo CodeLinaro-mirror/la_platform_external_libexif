@@ -3,14 +3,14 @@ description: "A library for parsing, editing, and saving EXIF data from image fi
 third_party {
   homepage: "https://libexif.github.io/"
   identifier {
-    type: "Archive"
-    value: "http://sourceforge.net/projects/libexif/files/libexif/0.6.21/libexif-0.6.21.tar.gz"
-    version: "0.6.21"
+    type: "Git"
+    value: "https://github.com/libexif/libexif.git"
+    version: "9ab318d93b274df204c195c9a729f778401a8d8f"
+    closest_version: "libexif-0_6_21-release"
   }
   security {
     tag: "cpe:2.3:a:libexif_project:libexif:0.6.21:*:*:*:*:*:*:*"
   }
-  version: "0.6.21"
   license_type: RESTRICTED
   last_upgrade_date {
     year: 2015
