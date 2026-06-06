@@ -1,14 +1,26 @@
+# proto-file: tools/external_updater/metadata.proto
+# proto-message: MetaData
+
 name: "libexif"
+description: "A library for parsing, editing, and saving EXIF data from image files. Much of EXIF reading capability removed to reduce library scope"
 third_party {
-  url {
-    type: HOMEPAGE
-    value: "https://libexif.github.io/"
+  homepage: "https://libexif.github.io/"
+  identifier {
+    type: "Git"
+    value: "https://github.com/libexif/libexif.git"
+    version: "9ab318d93b274df204c195c9a729f778401a8d8f"
+    closest_version: "libexif-0_6_21-release"
   }
-  url {
-    type: ARCHIVE
-    value: "http://sourceforge.net/projects/libexif/files/libexif/0.6.21/libexif-0.6.21.tar.gz"
+  security {
+    tag: "cpe:2.3:a:libexif_project:libexif:0.6.21:*:*:*:*:*:*:*"
+    # All makernote parsing has been removed in commit
+    # b0ce69382bc85205cec2926f854d9795d0ba79b4
+    # which mitigates a number of vulnerabilities.
+    # Per b/508646103 more CVEs can be ruled out, but the below have been
+    # manually verified to be affect only code that has been removed.
+    mitigated_security_patch: "CVE-2017-7544"
+    mitigated_security_patch: "CVE-2020-13112"
   }
-  version: "0.6.21"
   license_type: RESTRICTED
   last_upgrade_date {
     year: 2015
